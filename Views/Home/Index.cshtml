@@ -1,0 +1,67 @@
+@{
+    ViewData["Title"] = "Anasayfa";
+}
+
+<div class="container py-5">
+    <div class="row align-items-center">
+        <div class="col-lg-6 mb-5 mb-lg-0">
+            <h1 class="display-3 fw-bold mb-4">
+                <span class="text-gradient">Yazılım Firması</span> <br /> 
+                Profil Yönetim Sistemi
+            </h1>
+            <p class="lead mb-5 text-muted">
+                Kullanıcılarımızın profillerini güvenle yönetebildiği, fotoğraf yükleyebildiği ve verilerin düzenli tutulduğu kurumsal web uygulaması.
+            </p>
+            <div class="d-grid gap-3 d-sm-flex">
+                @if (!User.Identity!.IsAuthenticated)
+                {
+                    <a asp-controller="Auth" asp-action="UyeOl" class="btn btn-primary btn-lg rounded-pill px-5 py-3 shadow-sm">Hemen Başla</a>
+                    <a asp-controller="Auth" asp-action="Giris" class="btn btn-outline-dark btn-lg rounded-pill px-5 py-3">Giriş Yap</a>
+                }
+                else
+                {
+                    <a asp-controller="Profile" asp-action="Index" class="btn btn-primary btn-lg rounded-pill px-5 py-3 shadow-sm">Profilime Git</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-controller="Admin" asp-action="Index" class="btn btn-warning btn-lg rounded-pill px-5 py-3 shadow-sm">Yönetici Paneline Git</a>
+                    }
+                }
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="p-5 glass-card rounded-5 shadow-lg position-relative overflow-hidden">
+                <div class="mesh-gradient position-absolute w-100 h-100 top-0 start-0" style="opacity: 0.2; z-index: 0;"></div>
+                <div class="position-relative">
+                    <h4 class="mb-4">Sistem Özellikleri</h4>
+                    <div class="d-flex mb-4">
+                        <div class="bg-primary text-white p-3 rounded-4 me-4">
+                            <i class="bi bi-shield-lock-fill fs-3"></i>
+                        </div>
+                        <div>
+                            <h5>Güvenli Üyelik</h5>
+                            <p class="text-muted mb-0">Cookie tabanlı kimlik doğrulama ile verileriniz güvende.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex mb-4">
+                        <div class="bg-info text-dark p-3 rounded-4 me-4">
+                            <i class="bi bi-person-badge-fill fs-3"></i>
+                        </div>
+                        <div>
+                            <h5>Profil Yönetimi</h5>
+                            <p class="text-muted mb-0">Ad, Soyad, E-posta ve Adres bilgilerinizi güncelleyin.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex">
+                        <div class="bg-success text-white p-3 rounded-4 me-4">
+                            <i class="bi bi-image-fill fs-3"></i>
+                        </div>
+                        <div>
+                            <h5>Fotoğraf Yükleme</h5>
+                            <p class="text-muted mb-0">Profil fotoğrafınızı yükleyerek sistemde özelleştirin.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

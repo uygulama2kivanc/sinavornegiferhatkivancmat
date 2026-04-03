@@ -1,0 +1,80 @@
+@model sinavornegiferhatkivancmat.Models.Profil
+@{
+    ViewData["Title"] = "Profil Bilgileri";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8">
+        <div class="card shadow-lg border-0 rounded-4 glass-card profile-card">
+            <div class="card-body p-5">
+                <div class="d-flex align-items-center mb-4">
+                    @if (!string.IsNullOrEmpty(Model.FotografYolu))
+                    {
+                        <img src="@Model.FotografYolu" alt="Profil Foto" class="rounded-circle shadow me-4" style="width: 120px; height: 120px; object-fit: cover;">
+                    }
+                    else
+                    {
+                        <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white me-4" style="width: 120px; height: 120px;">
+                            <i class="bi bi-person-fill" style="font-size: 3rem;"></i>
+                        </div>
+                    }
+                    <div>
+                        <h2 class="mb-1">@Model.Ad @Model.Soyad</h2>
+                        <p class="text-muted mb-0">Hoş geldiniz, @User.Identity.Name</p>
+                    </div>
+                </div>
+
+                @if (ViewBag.Mesaj != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        @ViewBag.Mesaj
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+
+                <hr class="mb-4">
+
+                <form asp-action="Index" method="post" enctype="multipart/form-data">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Ad" class="form-label">Ad</label>
+                            <input asp-for="Ad" class="form-control rounded-3" placeholder="Adınız" required>
+                            <span asp-validation-for="Ad" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Soyad" class="form-label">Soyad</label>
+                            <input asp-for="Soyad" class="form-control rounded-3" placeholder="Soyadınız" required>
+                            <span asp-validation-for="Soyad" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Eposta" class="form-label">E-posta</label>
+                        <input asp-for="Eposta" type="email" class="form-control rounded-3" placeholder="ornek@mail.com" required>
+                        <span asp-validation-for="Eposta" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Adres" class="form-label">Adres</label>
+                        <textarea asp-for="Adres" class="form-control rounded-3" rows="3" placeholder="Adresiniz..." required></textarea>
+                        <span asp-validation-for="Adres" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Profil Fotoğrafı Yükle</label>
+                        <input type="file" name="profilFoto" class="form-control rounded-3">
+                        <div class="form-text text-muted">Sadece .jpg, .png ve .jpeg dosyaları desteklenir.</div>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary py-2 rounded-3 fw-bold">Profili Kaydet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

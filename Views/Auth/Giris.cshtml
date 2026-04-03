@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <div class="card shadow-lg border-0 rounded-4 glass-card">
+            <div class="card-body p-5">
+                <h3 class="text-center mb-4">Giriş Yap</h3>
+                
+                @if (ViewBag.Hata != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Hata</div>
+                }
+
+                <form asp-action="Giris" method="post">
+                    <div class="form-floating mb-3">
+                        <input type="text" name="kullaniciAdi" class="form-control" id="uName" placeholder="Kullanıcı Adı" required>
+                        <label for="uName">Kullanıcı Adı</label>
+                    </div>
+                    <div class="form-floating mb-4">
+                        <input type="password" name="sifre" class="form-control" id="pwd" placeholder="Şifre" required>
+                        <label for="pwd">Şifre</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2 rounded-3 mb-3">Giriş Yap</button>
+                    <div class="text-center">
+                        <span>Hesabınız yok mu? <a asp-action="UyeOl">Buradan üye ol</a></span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

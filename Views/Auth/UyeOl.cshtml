@@ -1,0 +1,40 @@
+@model sinavornegiferhatkivancmat.Models.Kullanici
+@{
+    ViewData["Title"] = "Üye Ol";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <div class="card shadow-lg border-0 rounded-4 glass-card">
+            <div class="card-body p-5">
+                <h3 class="text-center mb-4">Yeni Üyelik</h3>
+                
+                @if (ViewBag.Hata != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Hata</div>
+                }
+
+                <form asp-action="UyeOl" method="post">
+                    <div class="form-floating mb-3">
+                        <input asp-for="KullaniciAdi" class="form-control" id="uNameReg" placeholder="Kullanıcı Adı" required>
+                        <label for="uNameReg">Kullanıcı Adı</label>
+                        <span asp-validation-for="KullaniciAdi" class="text-danger small"></span>
+                    </div>
+                    <div class="form-floating mb-4">
+                        <input asp-for="Sifre" type="password" class="form-for" id="pwdReg" placeholder="Şifre" required>
+                        <label for="pwdReg">Şifre</label>
+                        <span asp-validation-for="Sifre" class="text-danger small"></span>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 py-2 rounded-3 mb-3">Kayıt Ol</button>
+                    <div class="text-center">
+                        <span>Zaten üyeliğiniz var mı? <a asp-action="Giris">Giriş yap</a></span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
